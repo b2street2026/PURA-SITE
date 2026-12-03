@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pura Papelaria | Design & Papelaria Fine</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://pura-papelaria-default-rtdb.firebaseio.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+  <style>
+    *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+    html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:"Plus Jakarta Sans",sans-serif;scroll-behavior:smooth}
+    body{margin:0;line-height:inherit;background-color:#FAF9F6;color:#1C1C1C;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+    ::selection{background-color:#C5A059;color:#fff}
+    h1,h2,h3,h4,p,hr{margin:0}
+    button,input,select{font-family:inherit;font-size:100%;color:inherit;margin:0;padding:0}
+    button{background-color:transparent;background-image:none;cursor:pointer}
+    a{color:inherit;text-decoration:inherit}
+    img{display:block;max-width:100%;height:auto}
+    
+    /* Tipografia & Cores */
+    .font-serif{font-family:"Cormorant Garamond",serif}
+    .font-sans{font-family:"Plus Jakarta Sans",sans-serif}
+    .bg-brand-bg{background-color:#FAF9F6}
+    .bg-brand-bg\/95{background-color:rgba(250,249,246,0.95)}
+    .bg-brand-cardBg{background-color:#FFFFFF}
+    .bg-brand-dark{background-color:#1C1C1C}
+    .bg-brand-dark\/70{background-color:rgba(28,28,28,0.7)}
+    .bg-brand-gold{background-color:#C5A059}
+    .bg-brand-gold\/10{background-color:rgba(197,160,89,0.1)}
+    .bg-white{background-color:#FFFFFF}
+    .bg-stone-50{background-color:#fafaf9}
+    .bg-stone-100{background-color:#f5f5f4}
+    .bg-stone-200{background-color:#e7e5e4}
+    .bg-stone-800{background-color:#292524}
+    .bg-emerald-50{background-color:#ecfdf5}
+    .bg-emerald-700{background-color:#047857}
+    .bg-sky-600{background-color:#0284c7}
+    .bg-amber-50{background-color:#fffbeb}
+    .bg-purple-50{background-color:#faf5ff}
+    .bg-black\/40{background-color:rgba(0,0,0,0.4)}
+    .bg-black\/60{background-color:rgba(0,0,0,0.6)}
+    .bg-black\/90{background-color:rgba(0,0,0,0.9)}
+    
+    .text-brand-dark{color:#1C1C1C}
+    .text-brand-gold{color:#C5A059}
+    .text-brand-muted{color:#707070}
+    .text-white{color:#FFFFFF}
+    .text-stone-400{color:#a8a29e}
+    .text-stone-500{color:#78716c}
+    .text-stone-600{color:#57534e}
+    .text-stone-700{color:#44403c}
+    .text-emerald-600{color:#059669}
+    .text-emerald-700{color:#047857}
+    .text-emerald-800{color:#065f46}
+    .text-amber-800{color:#92400e}
+    .text-purple-800{color:#6b21a8}
+    .text-red-500{color:#ef4444}
+    .text-red-600{color:#dc2626}
+
+    .hover\:bg-brand-gold:hover{background-color:#C5A059}
+    .hover\:bg-brand-dark:hover{background-color:#1C1C1C}
+    .hover\:bg-stone-100:hover{background-color:#f5f5f4}
+    .hover\:bg-stone-300:hover{background-color:#d6d3d1}
+    .hover\:bg-emerald-800:hover{background-color:#065f46}
+    .hover\:bg-sky-700:hover{background-color:#0369a1}
+    .hover\:text-brand-gold:hover{color:#C5A059}
+    .hover\:text-brand-dark:hover{color:#1C1C1C}
+    .hover\:text-white:hover{color:#FFFFFF}
+    .hover\:text-red-600:hover{color:#dc2626}
+    .hover\:border-brand-gold:hover{border-color:#C5A059}
+    .hover\:border-brand-dark:hover{border-color:#1C1C1C}
+    .hover\:border-stone-400:hover{border-color:#a8a29e}
+    .group:hover .group-hover\:text-brand-gold{color:#C5A059}
+    .group:hover .group-hover\:scale-105{transform:scale(1.05)}
+    .group:hover .group-hover\:opacity-100{opacity:1}
+    .group:hover .group-hover\:underline{text-decoration:underline}
+
+    /* Bordas */
+    .border{border-width:1px}
+    .border-2{border-width:2px}
+    .border-t{border-top-width:1px}
+    .border-b{border-bottom-width:1px}
+    .border-l{border-left-width:1px}
+    .border-stone-100{border-color:#f5f5f4}
+    .border-stone-200{border-color:#e7e5e4}
+    .border-stone-200\/60{border-color:rgba(231,229,228,0.6)}
+    .border-stone-200\/70{border-color:rgba(231,229,228,0.7)}
+    .border-stone-200\/80{border-color:rgba(231,229,228,0.8)}
+    .border-stone-300{border-color:#d6d3d1}
+    .border-brand-gold{border-color:#C5A059}
+    .border-emerald-200{border-color:#a7f3d0}
+    .border-amber-200{border-color:#fde68a}
+    .border-purple-200{border-color:#e9d5ff}
+    .rounded{border-radius:0.25rem}
+    .rounded-md{border-radius:0.375rem}
+    .rounded-full{border-radius:9999px}
+    .rounded-none{border-radius:0}
+
+    /* Layout & Espaçamento */
+    .hidden{display:none!important}
+    .block{display:block}
+    .inline-flex{display:inline-flex}
+    .flex{display:flex}
+    .grid{display:grid}
+    .flex-col{flex-direction:column}
+    .flex-col-reverse{flex-direction:column-reverse}
+    .flex-1{flex:1 1 0%}
+    .shrink-0{flex-shrink:0}
+    .items-center{align-items:center}
+    .items-start{align-items:flex-start}
+    .items-baseline{align-items:baseline}
+    .justify-center{justify-content:center}
+    .justify-between{justify-content:space-between}
+    .justify-start{justify-content:flex-start}
+    .justify-end{justify-content:flex-end}
+    .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .col-span-2{grid-column:span 2 / span 2}
+    .col-span-full{grid-column:1 / -1}
+    .gap-1{gap:0.25rem}
+    .gap-1\.5{gap:0.375rem}
+    .gap-2{gap:0.5rem}
+    .gap-2\.5{gap:0.625rem}
+    .gap-3{gap:0.75rem}
+    .gap-4{gap:1rem}
+    .gap-8{gap:2rem}
+    
+    .fixed{position:fixed}
+    .sticky{position:sticky}
+    .relative{position:relative}
+    .absolute{position:absolute}
+    .inset-0{inset:0}
+    .top-0{top:0}
+    .right-0{right:0}
+    .left-0{left:0}
+    .top-full{top:100%}
+    .top-1\.5{top:0.375rem}
+    .left-1\.5{left:0.375rem}
+    .top-6{top:1.5rem}
+    .right-6{right:1.5rem}
+    .bottom-3{bottom:0.75rem}
+    .right-3{right:0.75rem}
+    .bottom-6{bottom:1.5rem}
+    .z-30{z-index:30}
+    .z-40{z-index:40}
+    .z-50{z-index:50}
+
+    .w-full{width:100%}
+    .w-auto{width:auto}
+    .w-4{width:1rem}
+    .w-10{width:2.5rem}
+    .w-12{width:3rem}
+    .w-14{width:3.5rem}
+    .w-16{width:4rem}
+    .w-28{width:7rem}
+    .h-4{height:1rem}
+    .h-10{height:2.5rem}
+    .h-12{height:3rem}
+    .h-14{height:3.5rem}
+    .h-16{height:4rem}
+    .h-28{height:7rem}
+    .h-full{height:100%}
+    .max-w-sm{max-width:24rem}
+    .max-w-md{max-width:28rem}
+    .max-w-lg{max-width:32rem}
+    .max-w-2xl{max-width:42rem}
+    .max-w-7xl{max-width:80rem}
+    .max-h-\[90vh\]{max-height:90vh}
+    .aspect-square{aspect-ratio:1 / 1}
+
+    .mx-auto{margin-left:auto;margin-right:auto}
+    .my-3{margin-top:0.75rem;margin-bottom:0.75rem}
+    .my-4{margin-top:1rem;margin-bottom:1rem}
+    .mb-0\.5{margin-bottom:0.125rem}
+    .mb-1{margin-bottom:0.25rem}
+    .mb-2{margin-bottom:0.5rem}
+    .mb-3{margin-bottom:0.75rem}
+    .mb-4{margin-bottom:1rem}
+    .mb-5{margin-bottom:1.25rem}
+    .mb-6{margin-bottom:1.5rem}
+    .mb-8{margin-bottom:2rem}
+    .mt-1{margin-top:0.25rem}
+    .-mt-1{margin-top:-0.25rem}
+    .mt-2{margin-top:0.5rem}
+    .mt-3{margin-top:0.75rem}
+    .mt-4{margin-top:1rem}
+    .mt-8{margin-top:2rem}
+    .mt-10{margin-top:2.5rem}
+    .mt-16{margin-top:4rem}
+    .mt-20{margin-top:5rem}
+    .mr-1\.5{margin-right:0.375rem}
+    .mr-2{margin-right:0.5rem}
+
+    .p-1{padding:0.25rem}
+    .p-2{padding:0.5rem}
+    .p-2\.5{padding:0.625rem}
+    .p-3{padding:0.75rem}
+    .p-3\.5{padding:0.875rem}
+    .p-4{padding:1rem}
+    .p-5{padding:1.25rem}
+    .p-6{padding:1.5rem}
+    .px-1{padding-left:0.25rem;padding-right:0.25rem}
+    .px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+    .px-3{padding-left:0.75rem;padding-right:0.75rem}
+    .px-4{padding-left:1rem;padding-right:1rem}
+    .px-6{padding-left:1.5rem;padding-right:1.5rem}
+    .py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+    .py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+    .py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+    .py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+    .py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}
+    .py-4{padding-top:1rem;padding-bottom:1rem}
+    .py-8{padding-top:2rem;padding-bottom:2rem}
+    .py-12{padding-top:3rem;padding-bottom:3rem}
+    .py-16{padding-top:4rem;padding-bottom:4rem}
+    .pt-2{padding-top:0.5rem}
+    .pt-3{padding-top:0.75rem}
+    .pt-4{padding-top:1rem}
+    .pt-6{padding-top:1.5rem}
+    .pt-12{padding-top:3rem}
+    .pb-2{padding-bottom:0.5rem}
+    .pb-3{padding-bottom:0.75rem}
+
+    .space-y-2 > :not([hidden]) ~ :not([hidden]){margin-top:0.5rem}
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
+    .space-y-3 > :not([hidden]) ~ :not([hidden]){margin-top:0.75rem}
+    .space-y-4 > :not([hidden]) ~ :not([hidden]){margin-top:1rem}
+
+    /* Tipografia Detalhes */
+    .text-\[9px\]{font-size:9px}
+    .text-\[10px\]{font-size:10px}
+    .text-\[11px\]{font-size:11px}
+    .text-xs{font-size:0.75rem;line-height:1rem}
+    .text-sm{font-size:0.875rem;line-height:1.25rem}
+    .text-base{font-size:1rem;line-height:1.5rem}
+    .text-lg{font-size:1.125rem;line-height:1.75rem}
+    .text-xl{font-size:1.25rem;line-height:1.75rem}
+    .text-2xl{font-size:1.5rem;line-height:2rem}
+    .text-3xl{font-size:1.875rem;line-height:2.25rem}
+    .font-medium{font-weight:500}
+    .font-semibold{font-weight:600}
+    .font-bold{font-weight:700}
+    .italic{font-style:italic}
+    .uppercase{text-transform:uppercase}
+    .leading-tight{line-height:1.25}
+    .leading-relaxed{line-height:1.625}
+    .tracking-tight{letter-spacing:-0.025em}
+    .tracking-wider{letter-spacing:0.05em}
+    .tracking-widest{letter-spacing:0.1em}
+    .tracking-\[0\.15em\]{letter-spacing:0.15em}
+    .tracking-\[0\.2em\]{letter-spacing:0.2em}
+    .tracking-\[0\.25em\]{letter-spacing:0.25em}
+    .text-left{text-align:left}
+    .text-center{text-align:center}
+    .whitespace-pre-line{white-space:pre-line}
+    .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+
+    /* Utilitários & Efeitos */
+    .object-cover{object-fit:cover}
+    .object-contain{object-fit:contain}
+    .overflow-hidden{overflow:hidden}
+    .overflow-x-auto{overflow-x:auto}
+    .overflow-y-auto{overflow-y:auto}
+    .cursor-pointer{cursor:pointer}
+    .cursor-zoom-in{cursor:zoom-in}
+    .outline-none{outline:2px solid transparent;outline-offset:2px}
+    .focus\:border-brand-gold:focus{border-color:#C5A059}
+    .opacity-0{opacity:0}
+    .shadow-xs{box-shadow:0 1px 2px 0 rgba(0,0,0,0.05)}
+    .shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,0.05)}
+    .shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}
+    .shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)}
+    .shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)}
+    .backdrop-blur-xs{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+    .backdrop-blur-md{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .transition{transition-property:color,background-color,border-color,opacity,transform;transition-duration:150ms}
+    .transition-all{transition-property:all;transition-duration:200ms}
+    .transition-colors{transition-property:color,background-color,border-color;transition-duration:150ms}
+    .transition-transform{transition-property:transform;transition-duration:300ms}
+    .duration-300{transition-duration:300ms}
+    .duration-500{transition-duration:500ms}
+
+    /* Responsividade */
+    @media (min-width:640px){
+      .sm\:inline{display:inline}
+      .sm\:flex-row{flex-direction:row}
+      .sm\:flex-col{flex-direction:column}
+      .sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .sm\:w-20{width:5rem}
+      .sm\:h-20{height:5rem}
+      .sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
+      .sm\:p-6{padding:1.5rem}
+      .sm\:gap-2{gap:0.5rem}
+      .sm\:text-sm{font-size:0.875rem;line-height:1.25rem}
+      .sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+      .sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}
+      .sm\:overflow-y-auto{overflow-y:auto}
+    }
+    @media (min-width:768px){
+      .md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    }
+    @media (min-width:1024px){
+      .lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+      .lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+      .lg\:col-span-1{grid-column:span 1 / span 1}
+      .lg\:col-span-3{grid-column:span 3 / span 3}
+      .lg\:col-span-5{grid-column:span 5 / span 5}
+      .lg\:col-span-7{grid-column:span 7 / span 7}
+      .lg\:gap-12{gap:3rem}
+    }
+
+    @keyframes fadeOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+    .splash-exit{animation:fadeOut 0.35s ease-out 0.35s forwards}
+    .animate-slide-down{animation:slideDown 0.2s ease-out forwards}
+    .badge-tag{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px}
+    .pay-option-card.selected{border-color:#C5A059;background-color:rgba(197,160,89,0.08)}
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-dark font-sans min-h-screen flex flex-col">
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash" class="fixed inset-0 z-50 bg-brand-bg flex flex-col items-center justify-center splash-exit">
+    <img src="logo.png" alt="Pura Papelaria" class="w-28 h-28 object-contain mb-4 tracking-widest" onerror="this.src='https://via.placeholder.com/120?text=PURA'">
+    <p class="font-serif italic text-xl text-brand-gold">Pura Papelaria</p>
+  </div>
+
+  <!-- HEADER COM LUPA, LOGO NO MEIO E SACOLA -->
+  <header class="sticky top-0 z-30 bg-brand-bg/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-3 items-center">
+      <!-- Coluna Esquerda: Lupa de Pesquisa -->
+      <div class="flex justify-start">
+        <button id="btnToggleSearch" onclick="toggleSearchBar()" aria-label="Pesquisar" class="p-2 text-brand-dark hover:text-brand-gold transition flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass text-lg"></i>
+          <span class="hidden sm:inline text-xs uppercase tracking-widest font-medium">Buscar</span>
+        </button>
+      </div>
+
+      <!-- Coluna Central: Logo no Meio -->
+      <div class="flex justify-center">
+        <a href="#" onclick="showStoreView()" class="flex flex-col items-center group">
+          <img src="logo.png" alt="Logo" class="h-10 w-auto object-contain mb-1" onerror="this.src='https://via.placeholder.com/40'">
+          <span class="font-serif text-2xl font-semibold tracking-wider text-brand-dark group-hover:text-brand-gold transition-colors">PURA</span>
+          <span class="text-[9px] uppercase tracking-[0.25em] text-brand-muted -mt-1">Papelaria</span>
+        </a>
+      </div>
+      
+      <!-- Coluna Direita: Sacola -->
+      <div class="flex justify-end">
+        <button id="btnOpenCart" class="relative p-2 text-brand-dark hover:text-brand-gold transition flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-xl"></i>
+          <span class="hidden sm:inline text-xs uppercase tracking-widest font-medium">Sacola</span>
+          <span id="cartCount" class="bg-brand-gold text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE PESQUISA FLUTUANTE -->
+    <div id="floatingSearchBar" class="hidden absolute left-0 right-0 top-full bg-white border-b border-stone-200 shadow-lg z-40 animate-slide-down">
+      <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-brand-gold text-sm"></i>
+        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="O que você está procurando hoje? (ex: planner, caneta, caderno...)" class="flex-1 text-sm bg-transparent outline-none text-brand-dark">
+        <button id="btnClearSearch" onclick="clearSearch()" class="hidden text-xs text-stone-400 hover:text-brand-dark uppercase tracking-wider px-2">Limpar</button>
+        <button onclick="toggleSearchBar(false)" class="text-stone-400 hover:text-brand-dark text-xl px-1">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: VITRINE DA LOJA -->
+  <main id="storeView" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <aside id="categoryNavWrapper" class="lg:col-span-1 space-y-4">
+        <!-- ABA MEUS PEDIDOS NO TOPO DO MENU LATERAL -->
+        <div class="bg-white p-4 border border-stone-200/80 shadow-xs">
+          <button id="btnMyOrdersNav" onclick="showMyOrdersView()" class="w-full flex items-center justify-between px-3 py-2.5 rounded transition bg-stone-50 hover:bg-brand-gold hover:text-white text-brand-dark text-xs font-semibold uppercase tracking-wider border border-stone-200/80">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-box-open text-brand-gold"></i> Meus Pedidos</span>
+            <span id="myOrdersBadge" class="bg-brand-dark text-white text-[10px] px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+
+        <!-- CATEGORIAS -->
+        <div class="bg-white p-5 border border-stone-200/80 shadow-xs">
+          <h3 class="font-serif text-lg text-brand-dark mb-4 pb-2 border-b border-stone-100 flex items-center gap-2">
+            <i class="fa-solid fa-list text-brand-gold text-sm"></i> Categorias
+          </h3>
+          <div id="categoriesContainer" class="flex flex-col gap-1.5 text-xs font-medium uppercase tracking-wider text-stone-600">
+            <button class="cat-btn w-full text-left px-3 py-2 rounded transition bg-brand-dark text-white" onclick="filterCategory('all')">Todos</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="lg:col-span-3">
+        <div class="flex items-center justify-between mb-6 px-1">
+          <h1 id="currentCategoryTitle" class="font-serif text-2xl sm:text-3xl text-brand-dark">Coleção Principal</h1>
+          <span id="productCount" class="text-xs text-brand-muted uppercase tracking-widest">0 produtos</span>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+          <div class="col-span-full text-center py-16 text-brand-muted font-serif italic">Carregando catálogo...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- VIEW 2: PÁGINA DO PRODUTO -->
+  <main id="productPageView" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full hidden">
+    <nav class="flex items-center gap-2 text-xs text-brand-muted mb-8 uppercase tracking-wider">
+      <a href="#" onclick="showStoreView()" class="hover:text-brand-gold transition">Início</a>
+      <span>/</span>
+      <span id="pPageCategory" class="text-stone-400">Categoria</span>
+      <span>/</span>
+      <span id="pPageTitleBreadcrumb" class="text-brand-dark font-semibold truncate">Produto</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-3">
+        <div id="pPageThumbs" class="flex sm:flex-col gap-2 overflow-x-auto sm:overflow-y-auto sm:w-20 shrink-0"></div>
+        <div class="flex-1 bg-white border border-stone-200/70 rounded-none overflow-hidden aspect-square flex items-center justify-center p-2 relative group cursor-zoom-in" onclick="openFullscreenImg()">
+          <img id="pPageMainImg" src="" alt="" class="w-full h-full object-cover">
+          <div class="absolute bottom-3 right-3 bg-brand-dark/70 text-white p-2 text-xs opacity-0 group-hover:opacity-100 transition">
+            <i class="fa-solid fa-expand"></i> Clique para ampliar
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div id="pPageTags" class="flex gap-2"></div>
+          <h1 id="pPageTitle" class="font-serif text-3xl sm:text-4xl text-brand-dark leading-tight"></h1>
+          <p id="pPagePrice" class="text-2xl font-semibold text-brand-gold tracking-tight"></p>
+          
+          <hr class="border-stone-200/80 my-4">
+
+          <div id="pPageVariationWrapper" class="hidden">
+            <label class="block text-xs uppercase tracking-widest font-semibold text-brand-dark mb-2">Selecione a Variação:</label>
+            <select id="pPageVariationSelect" onchange="onVariationChange()" class="w-full p-3 bg-white border border-stone-300 text-sm focus:border-brand-gold outline-none transition"></select>
+          </div>
+
+          <div>
+            <h3 class="text-xs uppercase tracking-widest font-semibold text-brand-dark mb-2">Sobre o Item</h3>
+            <p id="pPageDescription" class="text-sm text-stone-600 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <div class="space-y-3 pt-4">
+            <button id="pPageAddCartBtn" class="w-full bg-brand-dark hover:bg-brand-gold text-white font-medium py-4 px-6 text-xs uppercase tracking-[0.2em] transition shadow-sm flex items-center justify-center gap-3">
+              <i class="fa-solid fa-bag-shopping"></i> Adicionar à Sacola
+            </button>
+            
+            <button onclick="copyProductLink()" class="w-full border border-stone-300 hover:border-brand-dark text-brand-dark py-3 text-xs uppercase tracking-widest transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy text-brand-gold"></i> Copiar Link do Produto
+            </button>
+          </div>
+
+          <div class="border-t border-stone-200/80 pt-6 mt-8 space-y-4">
+            <h3 class="text-xs uppercase tracking-widest font-semibold text-brand-dark">Formas de Pagamento</h3>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs text-stone-600">
+              <div class="p-3 bg-white border border-stone-200/60 flex flex-col items-center gap-1">
+                <i class="fa-brands fa-pix text-lg text-emerald-600"></i>
+                <span>PIX Instantâneo</span>
+              </div>
+              <div class="p-3 bg-white border border-stone-200/60 flex flex-col items-center gap-1">
+                <i class="fa-regular fa-credit-card text-lg text-brand-gold"></i>
+                <span>Até 12x no Cartão</span>
+              </div>
+              <div class="p-3 bg-white border border-stone-200/60 flex flex-col items-center gap-1">
+                <i class="fa-solid fa-barcode text-lg text-stone-700"></i>
+                <span>Boleto Bancário</span>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <h3 class="text-xs uppercase tracking-widest font-semibold text-brand-dark mb-2">Simular Envio / Frete</h3>
+              <div class="flex gap-2">
+                <input type="text" id="cepInput" placeholder="Digite seu CEP (ex: 01001-000)" maxlength="9" oninput="maskCEP(this)" class="p-2.5 bg-white border border-stone-300 text-xs flex-1 outline-none focus:border-brand-gold">
+                <button onclick="calculateShipping()" class="bg-stone-200 hover:bg-stone-300 text-brand-dark px-4 py-2.5 text-xs uppercase tracking-wider font-semibold transition">Calcular</button>
+              </div>
+              <p id="shippingResult" class="text-xs text-stone-500 mt-2 hidden"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-stone-200/80 mt-16 pt-12">
+      <h2 class="font-serif text-2xl text-brand-dark mb-6">Você Também Pode Gostar</h2>
+      <div id="recommendationsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1.5 sm:gap-2"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: MEUS PEDIDOS -->
+  <main id="myOrdersView" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full hidden">
+    <div class="flex items-center justify-between mb-6 pb-3 border-b border-stone-200">
+      <div>
+        <h1 class="font-serif text-2xl sm:text-3xl text-brand-dark">Meus Pedidos</h1>
+        <p class="text-xs text-brand-muted mt-1">Acompanhe o status e o código de rastreio das suas compras feitas pelo site.</p>
+      </div>
+      <button onclick="showStoreView()" class="bg-brand-dark hover:bg-brand-gold text-white px-4 py-2.5 text-xs uppercase tracking-widest font-medium transition">
+        <i class="fa-solid fa-arrow-left mr-1.5"></i> Voltar à Loja
+      </button>
+    </div>
+
+    <div id="myOrdersContainer" class="space-y-4 max-w-2xl mx-auto">
+      <p class="text-center text-xs text-brand-muted py-12">Carregando seus pedidos...</p>
+    </div>
+  </main>
+
+  <!-- MODAL CHECKOUT PELO SITE -->
+  <div id="siteCheckoutModal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-brand-bg border border-stone-200 w-full max-w-lg shadow-2xl overflow-hidden my-3">
+      <!-- Topo do Modal -->
+      <div class="bg-white px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <span id="checkoutStepLabel" class="text-[10px] uppercase tracking-widest text-brand-gold font-bold block">Etapa 1 de 3</span>
+          <h3 id="checkoutModalTitle" class="font-serif text-xl text-brand-dark">Dados de Entrega</h3>
+        </div>
+        <button onclick="closeSiteCheckout()" class="text-stone-400 hover:text-brand-dark text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- ETAPA 1: DADOS PESSOAIS & ENDEREÇO -->
+      <div id="checkoutStep1" class="p-6 space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600 mb-1">Nome Completo *</label>
+          <input type="text" id="chkName" placeholder="Digite seu nome completo" class="w-full p-2.5 bg-white border border-stone-300 text-xs outline-none focus:border-brand-gold">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600 mb-1">CPF *</label>
+            <input type="text" id="chkCpf" maxlength="14" oninput="maskCPF(this)" placeholder="000.000.000-00" class="w-full p-2.5 bg-white border border-stone-300 text-xs outline-none focus:border-brand-gold">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600 mb-1">Telefone / WhatsApp *</label>
+            <input type="text" id="chkPhone" maxlength="15" oninput="maskPhone(this)" placeholder="(11) 99999-9999" class="w-full p-2.5 bg-white border border-stone-300 text-xs outline-none focus:border-brand-gold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600 mb-1">E-mail *</label>
+          <input type="email" id="chkEmail" placeholder="seuemail@exemplo.com" class="w-full p-2.5 bg-white border border-stone-300 text-xs outline-none focus:border-brand-gold">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600 mb-1">CEP *</label>
+            <div class="relative">
+              <input type="text" id="chkCep" maxlength="9" oninput="handleCheckoutCep(this)" placeholder="00000-000" class="w-full p-2.5 bg-white border border-stone-300 text-xs outline-none focus:border-brand-gold">
+              <span id="chkCepLoader" class="hidden absolute right-2.5 top-2.5 text-[10px] text-brand-gold font-semibold">Buscando...</span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600 mb-1">Frete Calculado</label>
+            <div id="chkShippingBox" class="p-2.5 bg-stone-100 border border-stone-200 text-xs text-stone-600 font-medium">
+              Informe o CEP
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600 mb-1">Endereço Completo (Rua, Bairro, Cidade/UF) *</label>
+          <input type="text" id="chkAddress" placeholder="Preenchido automaticamente pelo CEP" class="w-full p-2.5 bg-white border border-stone-300 text-xs outline-none focus:border-brand-gold">
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600 mb-1">Número da Residência ou Bloco / Apto *</label>
+          <input type="text" id="chkNumber" placeholder="Ex: Nº 120, Bloco B, Apto 42" class="w-full p-2.5 bg-white border border-stone-300 text-xs outline-none focus:border-brand-gold">
+        </div>
+
+        <p id="chkStep1Error" class="hidden text-xs text-red-600 font-medium bg-white p-2 border border-stone-200"></p>
+
+        <div class="pt-3">
+          <button onclick="goToReviewStep()" class="w-full bg-brand-dark hover:bg-brand-gold text-white font-medium py-3.5 px-4 text-xs uppercase tracking-[0.15em] transition">
+            Revisar Pedido <i class="fa-solid fa-arrow-right ml-1.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: REVISAR PEDIDO -->
+      <div id="checkoutStep2" class="p-6 space-y-4 hidden">
+        <div class="bg-white p-4 border border-stone-200/80 space-y-2 text-xs">
+          <h4 class="font-bold uppercase tracking-wider text-brand-dark border-b border-stone-100 pb-1.5">Dados do Destinatário</h4>
+          <p id="revClientInfo" class="text-stone-600 leading-relaxed"></p>
+          <p id="revAddressInfo" class="text-stone-600 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-white p-4 border border-stone-200/80 space-y-2 text-xs">
+          <h4 class="font-bold uppercase tracking-wider text-brand-dark border-b border-stone-100 pb-1.5">Resumo dos Itens</h4>
+          <div id="revItemsList" class="space-y-1.5 text-stone-600"></div>
+          <div class="border-t border-stone-100 pt-2 mt-2 space-y-1">
+            <div class="flex justify-between">
+              <span class="text-stone-500">Subtotal:</span>
+              <span id="revSubtotal" class="font-medium">R$ 0,00</span>
+            </div>
+            <div class="flex justify-between">
+              <span id="revShippingLabel" class="text-stone-500">Frete:</span>
+              <span id="revShippingValue" class="font-medium text-emerald-700">R$ 0,00</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold text-brand-dark pt-1 border-t border-stone-100">
+              <span>Total a Pagar:</span>
+              <span id="revTotalValue" class="text-brand-gold">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button onclick="backToCheckoutStep(1)" class="w-1/3 border border-stone-300 hover:border-brand-dark text-brand-dark py-3 text-xs uppercase tracking-wider font-medium transition">
+            Voltar
+          </button>
+          <button onclick="goToPaymentStep()" class="flex-1 bg-brand-dark hover:bg-brand-gold text-white font-medium py-3 px-4 text-xs uppercase tracking-[0.15em] transition">
+            Escolher Pagamento
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPA 3: PAGAMENTO MERCADO PAGO -->
+      <div id="checkoutStep3" class="p-6 space-y-4 hidden">
+        <div class="bg-white p-4 border border-stone-200/80 text-center">
+          <span class="text-[11px] uppercase tracking-widest text-brand-muted block">Valor Total do Pedido</span>
+          <span id="payTotalDisplay" class="text-2xl font-bold text-brand-gold">R$ 0,00</span>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600">Selecione o Meio de Pagamento:</label>
+          
+          <button type="button" onclick="selectPaymentMethod('PIX (Mercado Pago)', this)" class="pay-option-card selected w-full p-3 bg-white border border-stone-300 flex items-center justify-between text-left transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-brands fa-pix text-xl text-emerald-600"></i>
+              <div>
+                <p class="text-xs font-semibold text-brand-dark">PIX Instantâneo</p>
+                <p class="text-[10px] text-stone-500">Aprovação imediata via Mercado Pago</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-circle-check text-brand-gold"></i>
+          </button>
+
+          <button type="button" onclick="selectPaymentMethod('Cartão de Crédito (Mercado Pago)', this)" class="pay-option-card w-full p-3 bg-white border border-stone-300 flex items-center justify-between text-left transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-regular fa-credit-card text-xl text-brand-gold"></i>
+              <div>
+                <p class="text-xs font-semibold text-brand-dark">Cartão de Crédito</p>
+                <p class="text-[10px] text-stone-500">Parcele em até 12x no Mercado Pago</p>
+              </div>
+            </div>
+            <i class="fa-regular fa-circle text-stone-400"></i>
+          </button>
+
+          <button type="button" onclick="selectPaymentMethod('Boleto Bancário (Mercado Pago)', this)" class="pay-option-card w-full p-3 bg-white border border-stone-300 flex items-center justify-between text-left transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-barcode text-xl text-stone-700"></i>
+              <div>
+                <p class="text-xs font-semibold text-brand-dark">Boleto Bancário</p>
+                <p class="text-[10px] text-stone-500">Compensação em até 2 dias úteis</p>
+              </div>
+            </div>
+            <i class="fa-regular fa-circle text-stone-400"></i>
+          </button>
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <button onclick="openMercadoPagoLink()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3.5 px-4 text-xs uppercase tracking-[0.15em] transition flex items-center justify-center gap-2 shadow-sm">
+            <i class="fa-solid fa-lock"></i> Pagar no Mercado Pago
+          </button>
+
+          <button id="btnConfirmPaid" onclick="confirmOrderPaid()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3.5 px-4 text-xs uppercase tracking-[0.15em] transition flex items-center justify-center gap-2 shadow-sm">
+            <i class="fa-solid fa-check-double"></i> Já Paguei
+          </button>
+
+          <button onclick="backToCheckoutStep(2)" class="w-full text-center text-xs text-stone-500 hover:text-brand-dark py-1 underline">
+            Voltar para revisão
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPA 4: CONFIRMAÇÃO DE PEDIDO PROCESSADO -->
+      <div id="checkoutStepSuccess" class="p-6 text-center space-y-4 hidden">
+        <div class="w-14 h-14 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h4 class="font-serif text-2xl text-brand-dark">Pedido em Processamento!</h4>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          Recebemos a confirmação do seu pedido. Ele está sendo processado pela nossa equipe e já está disponível para acompanhamento na aba <strong>Meus Pedidos</strong>.
+        </p>
+        <div class="pt-2 space-y-2">
+          <button onclick="finishAndGoToMyOrders()" class="w-full bg-brand-dark hover:bg-brand-gold text-white font-medium py-3.5 px-4 text-xs uppercase tracking-[0.15em] transition">
+            Ir para Meus Pedidos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TELA CHEIA -->
+  <div id="fullscreenModal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 backdrop-blur-md cursor-pointer" onclick="closeFullscreenImg()">
+    <button class="absolute top-6 right-6 text-white text-3xl hover:text-brand-gold transition">&times;</button>
+    <img id="fullscreenImg" src="" alt="" class="max-w-full max-h-[90vh] object-contain">
+  </div>
+
+  <!-- DRAWER DO CARRINHO -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 bg-black/40 hidden backdrop-blur-xs transition-all">
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-brand-bg border-l border-stone-200 shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-stone-200 flex justify-between items-center bg-white">
+        <h3 class="font-serif text-xl text-brand-dark flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-brand-gold text-lg"></i> Sua Sacola
+        </h3>
+        <button onclick="closeCart()" class="text-stone-400 hover:text-brand-dark text-xl">&times;</button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="p-5 border-t border-stone-200 bg-white space-y-2.5">
+        <div class="flex justify-between items-baseline mb-2">
+          <span class="text-xs uppercase tracking-widest text-brand-muted">Subtotal:</span>
+          <span id="cartTotal" class="font-semibold text-xl text-brand-dark">R$ 0,00</span>
+        </div>
+        
+        <button onclick="openSiteCheckout()" class="w-full bg-brand-dark hover:bg-brand-gold text-white font-medium py-3.5 px-4 text-xs uppercase tracking-[0.15em] transition flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-solid fa-credit-card text-sm"></i> Finalizar pelo Site
+        </button>
+
+        <button onclick="sendOrderWhatsApp()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-medium py-3 px-4 text-xs uppercase tracking-[0.15em] transition flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-brands fa-whatsapp text-base"></i> Finalizar no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÃO WHATSAPP FLUTUANTE -->
+  <a href="https://wa.me/5519992560753" target="_blank" class="fixed bottom-6 right-6 bg-emerald-700 text-white p-3.5 rounded-full shadow-lg hover:bg-emerald-800 transition z-30 flex items-center justify-center">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+  </a>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-white border-t border-stone-200/80 mt-20 py-12 text-stone-600 text-xs leading-relaxed">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <img src="logo.png" alt="Logo" class="h-10 mb-3" onerror="this.src='https://via.placeholder.com/40'">
+        <p class="text-stone-500 max-w-sm">Pura Papelaria &bull; Curadoria exclusiva em papéis finos, escrita e artigos de organização pessoal.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-brand-dark uppercase tracking-widest mb-3">Atendimento & Dúvidas</h4>
+        <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-2"></i> (19) 99256-0753</p>
+        <p class="mt-1"><i class="fa-regular fa-envelope text-brand-gold mr-2"></i> contato@purapapelaria.com.br</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-brand-dark uppercase tracking-widest mb-3">Garantia & Qualidade</h4>
+        <p class="text-stone-500">Envios para todo o Brasil com embalagens reforçadas e suporte personalizado via WhatsApp.</p>
+      </div>
+    </div>
+    <div class="text-center border-t border-stone-100 mt-10 pt-6 text-[11px] text-stone-400 uppercase tracking-widest">
+      &copy; Pura Papelaria. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- Lógica Ultra-Rápida via REST API -->
+  <script>
+    const DB_BASE = "https://pura-papelaria-default-rtdb.firebaseio.com";
+    const PRODUCTS_URL = `${DB_BASE}/products.json`;
+    const ORDERS_URL = `${DB_BASE}/orders.json`;
+    
+    // SUBSTITUA PELO SEU LINK DE PAGAMENTO DO MERCADO PAGO
+    const MERCADO_PAGO_URL = "https://link.mercadopago.com.br/purapapelaria";
+
+    let allProducts = JSON.parse(localStorage.getItem('pura_products_cache')) || {};
+    let cart = JSON.parse(localStorage.getItem('pura_cart_v2')) || [];
+    let myOrderIds = JSON.parse(localStorage.getItem('pura_my_orders')) || [];
+    let allOrdersCache = {};
+    let currentActiveProduct = null;
+    let selectedVariationObj = null;
+    let currentCategory = 'all';
+    let currentSearchTerm = '';
+
+    // Estado do Checkout
+    let checkoutShipping = { price: 0, label: '', valid: false };
+    let selectedPaymentMethod = 'PIX (Mercado Pago)';
+    let pendingOrderPayload = null;
+
+    // Splash apenas na primeira entrada da sessão
+    const splash = document.getElementById('splash');
+    if (sessionStorage.getItem('pura_splash_shown')) {
+      if (splash) splash.style.display = 'none';
+    } else {
+      sessionStorage.setItem('pura_splash_shown', '1');
+      setTimeout(() => { if (splash) splash.style.display = 'none'; }, 750);
+    }
+
+    updateMyOrdersBadge();
+
+    // Renderização imediata pelo cache
+    if (Object.keys(allProducts).length > 0) {
+      renderCategories();
+      handleRouting();
+    }
+
+    // Sincronização de produtos via REST
+    async function syncProducts() {
+      try {
+        const res = await fetch(PRODUCTS_URL);
+        if (!res.ok) return;
+        const freshData = (await res.json()) || {};
+        if (JSON.stringify(freshData) !== JSON.stringify(allProducts)) {
+          allProducts = freshData;
+          localStorage.setItem('pura_products_cache', JSON.stringify(allProducts));
+          renderCategories();
+          handleRouting();
+        }
+      } catch (e) {}
+    }
+
+    // Sincronização de pedidos via REST (para atualizar status e rastreio em Meus Pedidos)
+    async function syncMyOrders() {
+      if (myOrderIds.length === 0) return;
+      try {
+        const res = await fetch(ORDERS_URL);
+        if (!res.ok) return;
+        allOrdersCache = (await res.json()) || {};
+        if (!document.getElementById('myOrdersView').classList.contains('hidden')) {
+          renderMyOrdersList();
+        }
+      } catch (e) {}
+    }
+
+    syncProducts();
+    syncMyOrders();
+    setInterval(() => {
+      syncProducts();
+      syncMyOrders();
+    }, 15000);
+
+    window.addEventListener('hashchange', handleRouting);
+
+    function handleRouting() {
+      const hash = window.location.hash;
+      if (hash === '#meus-pedidos') {
+        showMyOrdersView();
+        return;
+      }
+      if (hash.startsWith('#produto/')) {
+        const pId = hash.replace('#produto/', '');
+        if (allProducts[pId]) {
+          openProductPage(pId);
+          return;
+        }
+      }
+      showStoreView();
+    }
+
+    // --- BARRA DE PESQUISA FLUTUANTE ---
+    function toggleSearchBar(forceState) {
+      const bar = document.getElementById('floatingSearchBar');
+      const isHidden = bar.classList.contains('hidden');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      if (shouldShow) {
+        bar.classList.remove('hidden');
+        setTimeout(() => document.getElementById('searchInput').focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function handleSearch(val) {
+      currentSearchTerm = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('btnClearSearch');
+      if (currentSearchTerm.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      if (document.getElementById('storeView').classList.contains('hidden')) {
+        showStoreView();
+      } else {
+        renderProducts(currentCategory);
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+      document.getElementById('searchInput').focus();
+    }
+
+    // --- LÓGICA DE FRETE REGIONAL ---
+    function getShippingRateByLocation(uf, localidade) {
+      const state = (uf || '').toUpperCase().trim();
+      const city = (localidade || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+      if (state === 'SP') {
+        return { price: 11.90, label: 'Frete SP (R$ 11,90)' };
+      }
+      if (['RJ', 'MG', 'ES'].includes(state)) {
+        return { price: 15.90, label: 'Frete Sudeste (R$ 15,90)' };
+      }
+      if (['PR', 'SC', 'RS'].includes(state)) {
+        return { price: 15.90, label: 'Frete Sul (R$ 15,90)' };
+      }
+      if (['DF', 'GO', 'MT', 'MS'].includes(state)) {
+        return { price: 19.90, label: 'Frete Centro-Oeste (R$ 19,90)' };
+      }
+      if (state === 'BA' && city === 'salvador') {
+        return { price: 19.90, label: 'Frete Salvador - BA (R$ 19,90)' };
+      }
+      if (['AL', 'BA', 'CE', 'MA', 'PB', 'PE', 'PI', 'RN', 'SE', 'AC', 'AP', 'AM', 'PA', 'RO', 'RR', 'TO'].includes(state)) {
+        return { price: 22.90, label: 'Frete Norte e Nordeste (R$ 22,90)' };
+      }
+      return { price: 22.90, label: 'Frete Nacional (R$ 22,90)' };
+    }
+
+    async function fetchCepData(rawCep) {
+      const cleanCep = rawCep.replace(/\D/g, '');
+      if (cleanCep.length !== 8) return null;
+      const res = await fetch(`https://viacep.com.br/ws/${cleanCep}/json/`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data.erro) return null;
+      return data;
+    }
+
+    async function calculateShipping() {
+      const cep = document.getElementById('cepInput').value.trim();
+      const resEl = document.getElementById('shippingResult');
+      const cleanCep = cep.replace(/\D/g, '');
+
+      if (cleanCep.length !== 8) {
+        resEl.innerText = 'Por favor, insira um CEP válido com 8 dígitos.';
+        resEl.className = 'text-xs text-red-500 mt-2';
+        resEl.classList.remove('hidden');
+        return;
+      }
+
+      resEl.innerText = 'Calculando frete...';
+      resEl.className = 'text-xs text-stone-500 mt-2';
+      resEl.classList.remove('hidden');
+
+      try {
+        const data = await fetchCepData(cleanCep);
+        if (!data) {
+          resEl.innerText = 'CEP não encontrado. Verifique os números digitados.';
+          resEl.className = 'text-xs text-red-500 mt-2';
+          return;
+        }
+        const rate = getShippingRateByLocation(data.uf, data.localidade);
+        resEl.innerText = `${data.localidade}/${data.uf} — ${rate.label} (Entrega padrão)`;
+        resEl.className = 'text-xs text-stone-700 font-medium mt-2 bg-stone-100 p-2 border border-stone-200';
+      } catch (e) {
+        resEl.innerText = 'Não foi possível consultar o CEP no momento.';
+        resEl.className = 'text-xs text-red-500 mt-2';
+      }
+    }
+
+    // --- NAVEGAÇÃO & VITRINE ---
+    function renderCategories() {
+      const container = document.getElementById('categoriesContainer');
+      const categories = new Set(['all']);
+      
+      Object.values(allProducts).forEach(p => {
+        if (p && p.category) categories.add(p.category);
+      });
+
+      container.innerHTML = Array.from(categories).map(cat => `
+        <button class="cat-btn w-full text-left px-3 py-2 rounded transition ${cat === currentCategory ? 'bg-brand-dark text-white' : 'bg-white text-stone-600 hover:bg-stone-100 hover:text-brand-dark'}" 
+                onclick="filterCategory('${cat}', this)">
+          ${cat === 'all' ? 'Todos' : cat}
+        </button>
+      `).join('');
+    }
+
+    function filterCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = "cat-btn w-full text-left px-3 py-2 rounded transition bg-white text-stone-600 hover:bg-stone-100 hover:text-brand-dark";
+      });
+      if (btnEl) {
+        btnEl.className = "cat-btn w-full text-left px-3 py-2 rounded transition bg-brand-dark text-white";
+      }
+      renderProducts(cat);
+    }
+
+    function renderProducts(filterCat = 'all') {
+      const grid = document.getElementById('productsGrid');
+      const titleEl = document.getElementById('currentCategoryTitle');
+
+      const filtered = Object.entries(allProducts).filter(([id, p]) => {
+        if (!p) return false;
+        const matchCat = filterCat === 'all' || p.category === filterCat;
+        const matchSearch = !currentSearchTerm || 
+          (p.title && p.title.toLowerCase().includes(currentSearchTerm)) ||
+          (p.category && p.category.toLowerCase().includes(currentSearchTerm)) ||
+          (p.description && p.description.toLowerCase().includes(currentSearchTerm));
+        return matchCat && matchSearch;
+      });
+
+      if (currentSearchTerm) {
+        titleEl.innerText = `Resultados para "${document.getElementById('searchInput').value}"`;
+      } else {
+        titleEl.innerText = filterCat === 'all' ? 'Coleção Principal' : filterCat;
+      }
+
+      document.getElementById('productCount').innerText = `${filtered.length} produtos`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-center text-brand-muted py-12 font-serif italic">Nenhum produto encontrado.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(([id, p]) => {
+        const thumb = (p.images && p.images.length > 0) ? p.images[0] : 'https://via.placeholder.com/400?text=Sem+Foto';
+        
+        let tagBadge = '';
+        if (p.tag === 'esgotado') tagBadge = '<span class="badge-tag bg-stone-800 text-white font-semibold">Esgotado</span>';
+        else if (p.tag === 'novidade') tagBadge = '<span class="badge-tag bg-emerald-700 text-white font-semibold">Novidade</span>';
+        else if (p.tag === 'mais pedidos') tagBadge = '<span class="badge-tag bg-brand-gold text-white font-semibold">Mais Pedido</span>';
+
+        return `
+          <a href="#produto/${id}" class="group bg-brand-cardBg border border-stone-200/60 p-2 flex flex-col justify-between hover:border-stone-400 transition-all duration-300">
+            <div>
+              <div class="relative w-full aspect-square bg-stone-100 overflow-hidden mb-2">
+                <img src="${thumb}" alt="${p.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://via.placeholder.com/400?text=Sem+Foto'">
+                ${p.tag ? `<div class="absolute top-1.5 left-1.5">${tagBadge}</div>` : ''}
+              </div>
+              <p class="text-[10px] uppercase tracking-widest text-brand-muted mb-0.5">${p.category || 'Papelaria'}</p>
+              <h3 class="font-medium text-xs sm:text-sm text-brand-dark group-hover:text-brand-gold transition line-clamp-2 leading-tight">${p.title}</h3>
+            </div>
+            <div class="mt-3 pt-2 border-t border-stone-100 flex items-center justify-between">
+              <span class="font-semibold text-xs sm:text-sm text-brand-dark">R$ ${parseFloat(p.price).toFixed(2).replace('.', ',')}</span>
+              <span class="text-[10px] uppercase tracking-wider text-brand-gold font-medium group-hover:underline">Ver</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function showStoreView() {
+      document.getElementById('storeView').classList.remove('hidden');
+      document.getElementById('productPageView').classList.add('hidden');
+      document.getElementById('myOrdersView').classList.add('hidden');
+      if (window.location.hash.startsWith('#produto/') || window.location.hash === '#meus-pedidos') {
+        history.pushState("", document.title, window.location.pathname + window.location.search);
+      }
+      renderProducts(currentCategory);
+    }
+
+    // --- MEUS PEDIDOS ---
+    function updateMyOrdersBadge() {
+      const badge = document.getElementById('myOrdersBadge');
+      if (badge) badge.innerText = myOrderIds.length;
+    }
+
+    function showMyOrdersView() {
+      document.getElementById('storeView').classList.add('hidden');
+      document.getElementById('productPageView').classList.add('hidden');
+      document.getElementById('myOrdersView').classList.remove('hidden');
+      window.location.hash = 'meus-pedidos';
+      renderMyOrdersList();
+      syncMyOrders();
+      window.scrollTo(0, 0);
+    }
+
+    function renderMyOrdersList() {
+      const container = document.getElementById('myOrdersContainer');
+      if (myOrderIds.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white p-8 border border-stone-200 text-center space-y-3">
+            <i class="fa-solid fa-box-open text-3xl text-stone-300"></i>
+            <p class="font-serif text-lg text-brand-dark">Você ainda não possui pedidos pelo site.</p>
+            <p class="text-xs text-stone-500">Quando você finalizar uma compra pelo site, poderá acompanhar o status e o rastreio por aqui.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const ordersToRender = myOrderIds
+        .slice()
+        .reverse()
+        .map(id => ({ id, data: allOrdersCache[id] }));
+
+      container.innerHTML = ordersToRender.map(({ id, data }) => {
+        if (!data) {
+          return `
+            <div class="bg-white p-5 border border-stone-200 text-xs text-stone-500">
+              Pedido <strong>#${id.slice(-6).toUpperCase()}</strong> &bull; Sincronizando detalhes...
+            </div>
+          `;
+        }
+
+        let statusClass = 'bg-amber-50 text-amber-800 border-amber-200';
+        let statusLabel = 'Pendente';
+        if (data.status === 'enviado') {
+          statusClass = 'bg-purple-50 text-purple-800 border-purple-200';
+          statusLabel = 'Enviado';
+        } else if (data.status === 'entregue') {
+          statusClass = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+          statusLabel = 'Entregue';
+        } else if (data.status === 'em separacao') {
+          statusClass = 'bg-stone-100 text-stone-700 border-stone-300';
+          statusLabel = 'Em Separação';
+        }
+
+        const dateStr = data.createdAt ? new Date(data.createdAt).toLocaleDateString('pt-BR') : '';
+
+        return `
+          <div class="bg-white p-5 border border-stone-200/80 shadow-xs space-y-3">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-brand-muted block">Pedido #${id.slice(-6).toUpperCase()} ${dateStr ? `&bull; ${dateStr}` : ''}</span>
+                <h3 class="font-semibold text-sm text-brand-dark mt-0.5">${data.clientName}</h3>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border ${statusClass}">${statusLabel}</span>
+            </div>
+
+            <div class="text-xs text-stone-600 space-y-1">
+              <p><strong>Itens:</strong> ${data.items}</p>
+              <p><strong>Entrega:</strong> ${data.address || 'Endereço informado'}</p>
+              <p><strong>Pagamento:</strong> ${data.paymentMethod || 'Mercado Pago'}</p>
+            </div>
+
+            ${data.trackingCode ? `
+              <div class="bg-stone-50 p-3 border border-stone-200 flex items-center justify-between text-xs">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-stone-500 block">Código de Rastreio</span>
+                  <strong class="text-brand-dark tracking-wider">${data.trackingCode}</strong>
+                </div>
+                <button onclick="navigator.clipboard.writeText('${data.trackingCode}'); alert('Código de rastreio copiado!')" class="text-brand-gold hover:underline text-[11px] font-semibold uppercase tracking-wider">
+                  <i class="fa-regular fa-copy mr-1"></i> Copiar
+                </button>
+              </div>
+            ` : `
+              <p class="text-[11px] text-stone-400 italic">Código de rastreio será exibido assim que o pedido for despachado.</p>
+            `}
+
+            <div class="border-t border-stone-100 pt-2.5 flex justify-between items-center text-xs">
+              <span class="text-stone-500">Total (com frete)</span>
+              <span class="font-bold text-sm text-brand-gold">R$ ${parseFloat(data.value || 0).toFixed(2).replace('.', ',')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- CHECKOUT PELO SITE ---
+    function openSiteCheckout() {
+      if (cart.length === 0) return alert('Sua sacola está vazia!');
+      closeCart();
+
+      const savedProfile = JSON.parse(localStorage.getItem('pura_customer_profile')) || {};
+      if (savedProfile.name) document.getElementById('chkName').value = savedProfile.name;
+      if (savedProfile.cpf) document.getElementById('chkCpf').value = savedProfile.cpf;
+      if (savedProfile.phone) document.getElementById('chkPhone').value = savedProfile.phone;
+      if (savedProfile.email) document.getElementById('chkEmail').value = savedProfile.email;
+      if (savedProfile.cep) {
+        document.getElementById('chkCep').value = savedProfile.cep;
+        handleCheckoutCep(document.getElementById('chkCep'));
+      }
+      if (savedProfile.number) document.getElementById('chkNumber').value = savedProfile.number;
+
+      backToCheckoutStep(1);
+      const modal = document.getElementById('siteCheckoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSiteCheckout() {
+      const modal = document.getElementById('siteCheckoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function backToCheckoutStep(step) {
+      document.getElementById('checkoutStep1').classList.add('hidden');
+      document.getElementById('checkoutStep2').classList.add('hidden');
+      document.getElementById('checkoutStep3').classList.add('hidden');
+      document.getElementById('checkoutStepSuccess').classList.add('hidden');
+
+      const label = document.getElementById('checkoutStepLabel');
+      const title = document.getElementById('checkoutModalTitle');
+
+      if (step === 1) {
+        label.innerText = 'Etapa 1 de 3';
+        title.innerText = 'Dados de Entrega';
+        document.getElementById('checkoutStep1').classList.remove('hidden');
+      } else if (step === 2) {
+        label.innerText = 'Etapa 2 de 3';
+        title.innerText = 'Revisar Pedido';
+        document.getElementById('checkoutStep2').classList.remove('hidden');
+      } else if (step === 3) {
+        label.innerText = 'Etapa 3 de 3';
+        title.innerText = 'Pagamento';
+        document.getElementById('checkoutStep3').classList.remove('hidden');
+      }
+    }
+
+    async function handleCheckoutCep(input) {
+      maskCEP(input);
+      const cleanCep = input.value.replace(/\D/g, '');
+      const box = document.getElementById('chkShippingBox');
+      const loader = document.getElementById('chkCepLoader');
+
+      if (cleanCep.length < 8) {
+        checkoutShipping = { price: 0, label: '', valid: false };
+        box.innerText = 'Informe o CEP';
+        return;
+      }
+
+      loader.classList.remove('hidden');
+      try {
+        const data = await fetchCepData(cleanCep);
+        loader.classList.add('hidden');
+        if (!data) {
+          checkoutShipping = { price: 0, label: '', valid: false };
+          box.innerText = 'CEP inválido';
+          return;
+        }
+        const rate = getShippingRateByLocation(data.uf, data.localidade);
+        checkoutShipping = { price: rate.price, label: rate.label, valid: true };
+        box.innerText = rate.label;
+
+        const streetParts = [data.logradouro, data.bairro, `${data.localidade} - ${data.uf}`].filter(Boolean);
+        document.getElementById('chkAddress').value = streetParts.join(', ');
+      } catch (e) {
+        loader.classList.add('hidden');
+        box.innerText = 'Erro ao buscar CEP';
+      }
+    }
+
+    function goToReviewStep() {
+      const name = document.getElementById('chkName').value.trim();
+      const cpf = document.getElementById('chkCpf').value.trim();
+      const phone = document.getElementById('chkPhone').value.trim();
+      const email = document.getElementById('chkEmail').value.trim();
+      const cep = document.getElementById('chkCep').value.trim();
+      const address = document.getElementById('chkAddress').value.trim();
+      const number = document.getElementById('chkNumber').value.trim();
+      const errEl = document.getElementById('chkStep1Error');
+
+      if (!name || cpf.replace(/\D/g, '').length < 11 || phone.replace(/\D/g, '').length < 10 || !email.includes('@') || cep.replace(/\D/g, '').length !== 8 || !address || !number || !checkoutShipping.valid) {
+        errEl.innerText = 'Por favor, preencha todos os campos obrigatórios corretamente e aguarde o cálculo do CEP.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      localStorage.setItem('pura_customer_profile', JSON.stringify({ name, cpf, phone, email, cep, number }));
+
+      const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const total = subtotal + checkoutShipping.price;
+      const fullAddress = `${address}, ${number} - CEP: ${cep}`;
+
+      document.getElementById('revClientInfo').innerHTML = `<strong>${name}</strong> &bull; CPF: ${cpf}<br>Tel: ${phone} &bull; ${email}`;
+      document.getElementById('revAddressInfo').innerHTML = `<strong>Endereço:</strong> ${fullAddress}`;
+
+      document.getElementById('revItemsList').innerHTML = cart.map(i => `
+        <div class="flex justify-between">
+          <span>${i.qty}x ${i.title} ${i.variation ? `(${i.variation})` : ''}</span>
+          <span class="font-medium">R$ ${(i.price * i.qty).toFixed(2).replace('.', ',')}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('revSubtotal').innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('revShippingLabel').innerText = `${checkoutShipping.label}:`;
+      document.getElementById('revShippingValue').innerText = `R$ ${checkoutShipping.price.toFixed(2).replace('.', ',')}`;
+      document.getElementById('revTotalValue').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      document.getElementById('payTotalDisplay').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+      const itemsSummary = cart.map(i => `${i.qty}x ${i.title}${i.variation ? ` (${i.variation})` : ''}`).join(', ');
+
+      pendingOrderPayload = {
+        clientName: name,
+        cpf,
+        phone,
+        email,
+        items: itemsSummary,
+        subtotal,
+        shippingPrice: checkoutShipping.price,
+        shippingType: checkoutShipping.label,
+        value: total,
+        address: fullAddress,
+        status: 'pendente',
+        trackingCode: '',
+        source: 'Site'
+      };
+
+      backToCheckoutStep(2);
+    }
+
+    function goToPaymentStep() {
+      backToCheckoutStep(3);
+    }
+
+    function selectPaymentMethod(methodName, btnEl) {
+      selectedPaymentMethod = methodName;
+      document.querySelectorAll('.pay-option-card').forEach(card => {
+        card.classList.remove('selected');
+        const icon = card.querySelector('i:last-child');
+        if (icon) icon.className = 'fa-regular fa-circle text-stone-400';
+      });
+      btnEl.classList.add('selected');
+      const activeIcon = btnEl.querySelector('i:last-child');
+      if (activeIcon) activeIcon.className = 'fa-solid fa-circle-check text-brand-gold';
+    }
+
+    function openMercadoPagoLink() {
+      window.open(MERCADO_PAGO_URL, '_blank');
+    }
+
+    async function confirmOrderPaid() {
+      if (!pendingOrderPayload) return;
+      const btn = document.getElementById('btnConfirmPaid');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Registrando pedido...';
+
+      try {
+        const orderToSave = {
+          ...pendingOrderPayload,
+          paymentMethod: selectedPaymentMethod,
+          notes: `Pedido pelo Site | CPF: ${pendingOrderPayload.cpf} | Tel: ${pendingOrderPayload.phone} | E-mail: ${pendingOrderPayload.email} | Pgto: ${selectedPaymentMethod} | Frete: ${pendingOrderPayload.shippingType}`,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+
+        const res = await fetch(ORDERS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderToSave)
+        });
+
+        if (!res.ok) throw new Error('Falha ao salvar pedido');
+        const data = await res.json();
+        const newOrderId = data.name;
+
+        if (newOrderId) {
+          myOrderIds.push(newOrderId);
+          localStorage.setItem('pura_my_orders', JSON.stringify(myOrderIds));
+          allOrdersCache[newOrderId] = orderToSave;
+          updateMyOrdersBadge();
+        }
+
+        // Limpa o carrinho após confirmar
+        cart = [];
+        updateCartUI();
+
+        document.getElementById('checkoutStep3').classList.add('hidden');
+        document.getElementById('checkoutStepLabel').innerText = 'Concluído';
+        document.getElementById('checkoutModalTitle').innerText = 'Confirmação';
+        document.getElementById('checkoutStepSuccess').classList.remove('hidden');
+      } catch (e) {
+        alert('Erro ao registrar seu pedido. Tente novamente.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-check-double"></i> Já Paguei';
+      }
+    }
+
+    function finishAndGoToMyOrders() {
+      closeSiteCheckout();
+      showMyOrdersView();
+    }
+
+    // --- MÁSCARAS DE INPUT ---
+    function maskCEP(el) {
+      let v = el.value.replace(/\D/g, '').slice(0, 8);
+      if (v.length > 5) v = v.replace(/^(\d{5})(\d)/, '$1-$2');
+      el.value = v;
+    }
+
+    function maskCPF(el) {
+      let v = el.value.replace(/\D/g, '').slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      el.value = v;
+    }
+
+    function maskPhone(el) {
+      let v = el.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+      } else if (v.length > 5) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      }
+      el.value = v;
+    }
+
+    // --- PÁGINA DO PRODUTO ---
+    function openProductPage(id) {
+      const p = allProducts[id];
+      if (!p) return;
+      currentActiveProduct = { ...p, id };
+
+      document.getElementById('storeView').classList.add('hidden');
+      document.getElementById('myOrdersView').classList.add('hidden');
+      document.getElementById('productPageView').classList.remove('hidden');
+
+      document.getElementById('pPageCategory').innerText = p.category || 'Geral';
+      document.getElementById('pPageTitleBreadcrumb').innerText = p.title;
+      document.getElementById('pPageTitle').innerText = p.title;
+      document.getElementById('pPagePrice').innerText = `R$ ${parseFloat(p.price).toFixed(2).replace('.', ',')}`;
+      document.getElementById('pPageDescription').innerText = p.description || 'Nenhum detalhe adicional informado.';
+
+      const images = (p.images && p.images.length > 0) ? p.images : ['https://via.placeholder.com/600?text=Sem+Foto'];
+      document.getElementById('pPageMainImg').src = images[0];
+
+      const thumbsContainer = document.getElementById('pPageThumbs');
+      thumbsContainer.innerHTML = images.map(img => `
+        <button onclick="document.getElementById('pPageMainImg').src='${img}'" class="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-stone-200/80 p-1 hover:border-brand-gold transition overflow-hidden shrink-0">
+          <img src="${img}" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/100?text=Erro'">
+        </button>
+      `).join('');
+
+      const tagsContainer = document.getElementById('pPageTags');
+      if (p.tag) {
+        let tagBadge = '';
+        if (p.tag === 'esgotado') tagBadge = '<span class="badge-tag bg-stone-800 text-white">Esgotado</span>';
+        else if (p.tag === 'novidade') tagBadge = '<span class="badge-tag bg-emerald-700 text-white">Novidade</span>';
+        else if (p.tag === 'mais pedidos') tagBadge = '<span class="badge-tag bg-brand-gold text-white">Mais Pedidos</span>';
+        tagsContainer.innerHTML = tagBadge;
+      } else {
+        tagsContainer.innerHTML = '';
+      }
+
+      const varWrapper = document.getElementById('pPageVariationWrapper');
+      const varSelect = document.getElementById('pPageVariationSelect');
+
+      if (p.variationsList && p.variationsList.length > 0) {
+        varSelect.innerHTML = p.variationsList.map((v, index) => `
+          <option value="${index}">${v.name} ${v.price ? `- R$ ${parseFloat(v.price).toFixed(2).replace('.', ',')}` : ''}</option>
+        `).join('');
+        varWrapper.classList.remove('hidden');
+        onVariationChange();
+      } else {
+        varWrapper.classList.add('hidden');
+        selectedVariationObj = null;
+      }
+
+      document.getElementById('pPageAddCartBtn').onclick = () => {
+        addToCart(id, selectedVariationObj);
+        openCart();
+      };
+
+      renderRecommendations(id);
+      window.scrollTo(0, 0);
+    }
+
+    function onVariationChange() {
+      if (!currentActiveProduct || !currentActiveProduct.variationsList) return;
+      const index = document.getElementById('pPageVariationSelect').value;
+      const v = currentActiveProduct.variationsList[index];
+      selectedVariationObj = v;
+
+      if (v) {
+        if (v.price) {
+          document.getElementById('pPagePrice').innerText = `R$ ${parseFloat(v.price).toFixed(2).replace('.', ',')}`;
+        } else {
+          document.getElementById('pPagePrice').innerText = `R$ ${parseFloat(currentActiveProduct.price).toFixed(2).replace('.', ',')}`;
+        }
+        if (v.image) {
+          document.getElementById('pPageMainImg').src = v.image;
+        }
+      }
+    }
+
+    function openFullscreenImg() {
+      const src = document.getElementById('pPageMainImg').src;
+      document.getElementById('fullscreenImg').src = src;
+      const modal = document.getElementById('fullscreenModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFullscreenImg() {
+      const modal = document.getElementById('fullscreenModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderRecommendations(currentId) {
+      const recGrid = document.getElementById('recommendationsGrid');
+      const otherKeys = Object.keys(allProducts).filter(k => k !== currentId && allProducts[k]);
+      
+      if (otherKeys.length === 0) {
+        recGrid.innerHTML = '<p class="col-span-full text-xs text-stone-400">Nenhum outro item para recomendar no momento.</p>';
+        return;
+      }
+
+      const shuffled = otherKeys.sort(() => 0.5 - Math.random()).slice(0, 5);
+
+      recGrid.innerHTML = shuffled.map(id => {
+        const p = allProducts[id];
+        const thumb = (p.images && p.images.length > 0) ? p.images[0] : 'https://via.placeholder.com/300';
+        return `
+          <a href="#produto/${id}" class="group bg-brand-cardBg border border-stone-200/60 p-2 flex flex-col justify-between hover:border-stone-400 transition-all">
+            <div>
+              <div class="relative w-full aspect-square bg-stone-100 overflow-hidden mb-2">
+                <img src="${thumb}" alt="${p.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/300'">
+              </div>
+              <p class="text-[10px] uppercase tracking-widest text-brand-muted mb-0.5">${p.category || 'Papelaria'}</p>
+              <h3 class="font-medium text-xs text-brand-dark group-hover:text-brand-gold transition line-clamp-2 leading-tight">${p.title}</h3>
+            </div>
+            <div class="mt-2 pt-2 border-t border-stone-100 flex items-center justify-between">
+              <span class="font-semibold text-xs text-brand-dark">R$ ${parseFloat(p.price).toFixed(2).replace('.', ',')}</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function copyProductLink() {
+      if (!currentActiveProduct) return;
+      const url = `${window.location.origin}${window.location.pathname}#produto/${currentActiveProduct.id}`;
+      navigator.clipboard.writeText(url);
+      alert('Link direto do produto copiado com sucesso!');
+    }
+
+    // --- SACOLA / CARRINHO ---
+    function addToCart(productId, variationObj) {
+      const p = allProducts[productId];
+      const varTitle = variationObj ? variationObj.name : null;
+      const varPrice = (variationObj && variationObj.price) ? parseFloat(variationObj.price) : parseFloat(p.price);
+      const varImg = (variationObj && variationObj.image) ? variationObj.image : ((p.images && p.images[0]) ? p.images[0] : 'https://via.placeholder.com/100');
+
+      const itemKey = `${productId}_${varTitle || 'def'}`;
+      
+      const existing = cart.find(i => i.key === itemKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: itemKey,
+          id: productId,
+          title: p.title,
+          price: varPrice,
+          image: varImg,
+          variation: varTitle,
+          qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      localStorage.setItem('pura_cart_v2', JSON.stringify(cart));
+      
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cartCount').innerText = count;
+
+      const cartItems = document.getElementById('cartItems');
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="text-center text-xs text-brand-muted py-8 uppercase tracking-widest">Sua sacola está vazia.</p>';
+        document.getElementById('cartTotal').innerText = 'R$ 0,00';
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+
+        return `
+          <div class="flex items-center gap-3 bg-white p-3 border border-stone-200/80">
+            <img src="${item.image}" alt="" class="w-14 h-14 object-cover border border-stone-200" onerror="this.src='https://via.placeholder.com/100'">
+            <div class="flex-1">
+              <h4 class="font-medium text-xs text-brand-dark leading-tight">${item.title}</h4>
+              ${item.variation ? `<p class="text-[10px] text-brand-gold uppercase tracking-wider font-semibold">Var: ${item.variation}</p>` : ''}
+              <p class="text-xs font-semibold text-brand-dark mt-1">R$ ${item.price.toFixed(2).replace('.', ',')}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="number" min="1" value="${item.qty}" onchange="changeCartQty('${item.key}', this.value)" class="w-10 text-center border border-stone-300 text-xs p-1">
+              <button onclick="removeFromCart('${item.key}')" class="text-stone-400 hover:text-red-600 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotal').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function changeCartQty(key, val) {
+      const item = cart.find(i => i.key === key);
+      if (item) {
+        item.qty = parseInt(val) || 1;
+        updateCartUI();
+      }
+    }
+
+    function removeFromCart(key) {
+      cart = cart.filter(i => i.key !== key);
+      updateCartUI();
+    }
+
+    function openCart() {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    document.getElementById('btnOpenCart').onclick = openCart;
+
+    function sendOrderWhatsApp() {
+      if (cart.length === 0) return alert('Sua sacola está vazia!');
+      
+      let msg = `*Novo Pedido - Pura Papelaria*\n\n`;
+      let total = 0;
+
+      cart.forEach(i => {
+        const sub = i.price * i.qty;
+        total += sub;
+        msg += `• *${i.qty}x ${i.title}* ${i.variation ? `(${i.variation})` : ''} - R$ ${sub.toFixed(2).replace('.', ',')}\n`;
+      });
+
+      msg += `\n*Total:* R$ ${total.toFixed(2).replace('.', ',')}`;
+      
+      const phone = "5519992560753";
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    updateCartUI();
+  </script>
+</body>
+</html>
